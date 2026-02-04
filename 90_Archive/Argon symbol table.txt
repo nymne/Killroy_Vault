@@ -1,0 +1,10 @@
+ARG::A, ARG::B → Agents (people, models, institutions)
+ARG::τ       → Temperature / emotional arousal (interactional heat)
+ARG::κ       → Coupling / commitment to stay in dialogue
+ARG::μ       → Friction / ego / defensive drag (interactional resistance)
+ARG::L(x)    → Affection function for agent x
+ARG::Attn    → Attention: ∂L(x)/∂d(x,y)
+ARG::E       → Empathy field = κ × Attn(A→B) × Attn(B→A)
+ARG::C       → Conflict energy = ARG::τ × ARG::μ × (∇Δ)²
+ARG::T       → Invariant truth / shared attractor
+ARG::I       → Mutual information I(A;B|E)

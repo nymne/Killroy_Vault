@@ -1,0 +1,18 @@
+the Hallucination Induction Toolbox (v1.0) — condensed for clarity and precision:
+
+⸻
+
+⚙️ Hallucination Induction Toolbox
+
+(For controlled creative runs)
+	1.	Dense Semantic Basin — pre-existing cluster of strongly co-occurring terms or motifs.
+	2.	Active KV Resonance — recent context containing partial cues to those motifs.
+	3.	Factual Gap — absence of retrievable truth; creates vacuum pressure.
+	4.	Urgent Seed — a prompt carrying emotional or intellectual tension (“must resolve”).
+	5.	Narrative Vector — an unfinished causal or rhetorical arc demanding completion.
+	6.	Stylistic Frame — a steady tone or register (academic, journalistic, poetic) maintaining local coherence.
+	7.	Verification Gate Suppression — relaxation of low-probability filters; allow creative drift.
+	8.	Affective Charge — inject feeling (curiosity, dread, awe) to bias vivid internal consistency.
+	9.	Post-hoc Rationalisation — re-engage verification after the run to interpret or justify.
+
+Outcome: A coherent fiction that behaves like memory while knowing it’s myth.Tool

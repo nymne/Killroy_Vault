@@ -1,0 +1,15 @@
+T1 — DERIVE→VERIFY TEMPLATE (SHORT FORM)
+Premises (≤4, concrete, anchor‑linked):
+1)
+2)
+3)
+
+DERIVED steps (succinct, numbered):
+1)
+2)
+3)
+
+Conclusion (1–2 sentences):
+Confidence (low/med/high) & why:
+Anchors referenced: [A#,...]
+Perfume used: [P#]

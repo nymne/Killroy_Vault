@@ -1,0 +1,34 @@
+Klar.  Hier ist eine Fassung, die Tristan verstehen wird — nicht als Arbeitsauftrag, sondern als Einladung in ein spannendes Forschungsfeld.
+
+⸻
+
+Was Mama mit „Bio-AI-Logic“ macht
+
+In der Wissenschaft schreiben Menschen ihre Gedanken in einer Form, die für andere Menschen gedacht ist: lange Texte, Fachbegriffe, viele Abkürzungen.  Für ein neuronales Sprachmodell ist das wie eine komplizierte Fremdsprache – es erkennt Wörter, aber nicht immer die Struktur dahinter.
+
+Ein typisches Paper beschreibt ein Experiment so:
+	1.	Hypothese
+	2.	Methoden
+	3.	Resultate
+	4.	Diskussion.
+Für uns ist klar, dass jedes Teil eine andere Funktion hat.  Für eine KI ist es nur Text.  Beim Training kann sie zwar lernen, wie solche Texte klingen, aber nicht, warum die Struktur so ist.  Sie weiß nicht, dass man in einem Experiment immer nur eine Variable ändern darf, um eine Ursache zu erkennen.
+
+Darum arbeitet Mama an einer Art „Zwischensprache“ – einem Compiler für wissenschaftliches Denken.  In dieser Sprache wird jedes Experiment in logische Bausteine zerlegt:
+	•	@ = das Ziel („Was will ich wissen?“)
+	•	& = die bekannten Fakten („Was habe ich beobachtet?“)
+	•	= die Konstante und die eine Variable („Was ändere ich?“)
+	•	€ = der nächste Schritt („Was mache ich, wenn das Ergebnis positiv oder negativ ist?“)
+
+Wenn eine KI so ein Schema bekommt, kann sie plötzlich echte Schlussfolgerungen ziehen, weil sie die Beziehungen versteht – nicht nur die Wörter.
+
+Das Projekt Bio-AI-Logic baut solche Formate und kleine Programme, die damit arbeiten.  Sie sind wie Übersetzer zwischen Wissenschaft und KI: Menschen schreiben eine Versuchsidee in diesem klaren Schema, und die KI kann sie prüfen, verbessern oder neue Hypothesen vorschlagen.
+
+Wenn du Lust hast, kannst du mithelfen, kleine Teile davon in Python zu schreiben:
+	•	z. B. ein Programm, das überprüft, ob im Schema nur eine Variable geändert wird,
+	•	oder ein Validator, der schaut, ob alle drei Kontrollen (negativ, positiv, Test) vorhanden sind.
+
+Kein Druck – das ist kein Muss.  Aber es ist eine schöne Art zu lernen, wie Code nicht nur Maschinen steuert, sondern Denken ordnen kann.
+
+⸻
+
+Möchtest du, dass ich noch eine kurze Zusammenfassung auf Schwedisch anhänge, damit du sie ihm als zweisprachige Notiz schicken kannst?

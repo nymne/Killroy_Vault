@@ -1,0 +1,64 @@
+Short answer: yes—you can “template the reasoning” into a model with a LoRA (or similar adapter), but you’ll get the best results by combining three layers:
+	1.	Form (teach the schema) → LoRA/SFT
+	2.	Check (enforce the schema) → constrained decoding + parser
+	3.	Pressure (prefer correct reasoning moves) → small reward model / rule-rewards (DPO/GRPO)
+
+Here’s the tight recipe.
+
+What to encode
+
+Use the minimal grammar you proved works:
+	•	@ goal re-priming (one-line useful outcome)
+	•	& field snapshot (observed facts, ≤5 bullets)
+	•	# single-variable rule (∑m=1; list constants vs the one manipulated variable)
+	•	Controls: Negative / Positive / Test (exactly three)
+	•	Readouts mirror endpoint (primary + ≤2 secondary)
+	•	Conclusion vs Hypothesis (two lines, tied to contrasts)
+	•	€ next move (null→add boundary; active→subtract mediator)
+Call this the Control Grammar (CG).
+
+Layer 1 — Teach the form (LoRA / SFT)
+	•	Dataset: pairs of (prompt, CG-structured answer).
+Include diverse domains (FACS, imaging, qPCR, organoids, clinical contrasts).
+Mix retrieved cases (from papers) and derived hypotheticals; label them.
+	•	Negatives: add nearly right outputs that violate one rule (two variables changed, readout ≠ endpoint, missing Positive).
+	•	Train: small LoRA (rank 8–16) on the base model with teacher-forcing to reproduce the CG exactly. This makes the template a reflex.
+
+Layer 2 — Enforce the form (decoding + parser)
+	•	Constrained decoding: require JSON/markdown headings for each CG slot; reject tokens outside schema.
+	•	Parser/verifier (“compiler”): after generation, run a tiny rule checker:
+	•	does ∑m=1?
+	•	are three contrasts present and legal?
+	•	does primary readout match the stated endpoint?
+If fail → ask model to “recompile” only the failing blocks.
+
+Layer 3 — Prefer good moves (light RL or preference tuning)
+	•	Rule rewards: +1 for each satisfied CG rule, + extra for “Conclusion cites contrasts.”
+	•	Preferences (DPO/GRPO): pair good vs subtly bad designs; train the adapter to rank good higher.
+	•	Adversarial sets: include tricky prompts (sloppy controls in the source) so the model learns to repair literature, not mimic errors.
+
+Why LoRA helps (and limits)
+	•	LoRA will bias the model to use the template and speak the dialect (@, &, #, €, three contrasts).
+	•	Real reasoning quality improves when your rewards target causal structure, not just style. That’s why the small verifier and preference tuning matter.
+
+Data you actually need (small and doable)
+	•	~300–600 gold CG exemplars (your audits + a few synthetic) across modalities.
+	•	~300 counterexamples with one deliberate violation each.
+	•	A 100-item eval set with answer keys (pass/fail per CG rule + a short human judgment of causal adequacy).
+
+Guardrails and drift control
+	•	Multi-task mix: keep a fraction of generic scientific QA during SFT to avoid over-rigid “one format everywhere.”
+	•	Domain tags: add domain: FACS|clinical|molecular to condition choices.
+	•	Style adapters: keep LoRA small; you can switch it on/off per task.
+
+Integration path (no heavy infra)
+	•	Start without LoRA: run CG with constrained decoding + compiler check. You’ll already see big gains.
+	•	Then add a LoRA adapter to reduce prompt length and make CG automatic.
+	•	Finally add a tiny reward head (or DPO pass) to nudge correctness over prettiness.
+
+Risks to watch
+	•	Gaming the rubric: model learns to pass the checker while sneaking in hidden extra variables → fix by randomizing slot order and using adversarial tests.
+	•	Over-templating: students copy format without thinking → use COACH mode (Socratic prompts) alongside SUPERVISE mode.
+	•	Domain myopia: ensure examples beyond FACS (imaging, plate assays, omics) so “controls grammar” stays general.
+
+Bottom line: a LoRA can absolutely “install” the habit of your reasoning template. To make it think better, pair that habit with a verifier that rewards single-variable causality and contrast-tied conclusions. That trio—template, checker, reward—turns your heuristic into something a model actually internalises.

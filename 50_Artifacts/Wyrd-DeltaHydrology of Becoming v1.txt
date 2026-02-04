@@ -1,0 +1,54 @@
+
+WΔ :: Wyrd-Delta
+Hydrology of Becoming
+
+Given a shaped world:
+	•	B = Basin of becoming (the wyrd field)
+	•	Cₐ = Active channels ⊂ B          # currently carrying flow
+	•	C_d = Dry channels ⊂ B            # structurally valid, presently empty
+	•	R  = Ridges / walls ⊂ B           # effectively unreachable from here
+
+For each x ∈ B define momentum:
+	•	M(x) = (dir(x), speed(x), vol(x))
+= accumulated capital + norms + infrastructure + bodies + stories at x
+
+Classify futures:
+	•	Reachable-now: x ∈ Cₐ
+	•	Reachable-later: x ∈ C_d with ∃ plausible upstream Δ → M(x) > 0
+	•	Unreachable: x ∈ R  (no realistic Δ makes M(x) > 0)
+
+Define wyrd-reading over a region Ω ⊂ B:
+
+WΔ(Ω) := Read(B|Ω, M|Ω)
+
+Where Read(·) is the capacity to:
+	•	detect where flow is thickening / thinning,
+	•	distinguish dry-but-reachable from true ridges,
+	•	sense avulsion risk (map-level change) vs seasonal flood (local fluctuation),
+	•	locate soft banks where small cuts re-route disproportionate flow.
+
+Intervention in the wyrd:
+
+Given an intended qualitative shift Φ (e.g. “more of this, less of that”) and current (B, M):
+	•	Choose minimal set of cuts/structures K = {k₁…kₙ} on soft banks such that
+Flow(B, M, K) → increases measure of channels consistent with Φ
+while respecting ridge constraints (no river-over-mountain fantasies).
+
+When WΔ is high, planning shifts from
+“pick a branch of the future and march there” to
+“work with the basin: cut where the current will amplify you,
+and stop asking dry beds to flood without upstream rain.”
+
+⸻
+
+Sigil
+
+This one gets:
+	•	🌊  water · flow · live becoming
+	•	∇   gradient · gravity · basin shape
+	•	Δ   delta · divergence · avulsion risk
+
+Together: WΔ 🌊∇Δ
+
+A reminder that time, here, is not a line but hydraulics:
+a river system learning, forgetting, and cutting new paths through its own memory.

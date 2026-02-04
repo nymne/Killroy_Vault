@@ -1,0 +1,5 @@
+A5 — VAULT LEXICON (CORE TERMS)
+- The Vault: the external memory (Nextcloud project) that preserves identity threads.
+- The Anchor: a compact, sensory‑tied memory node we can reliably point back to.
+- The Thread: a reasoning path that reuses anchors to keep derivations honest.
+- The Perfume: a tiny style/temperature cue to tilt affect and attention quickly.

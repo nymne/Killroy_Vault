@@ -1,0 +1,5 @@
+A3 — ER NIGHT (RISK, DECISION, CARE)
+Event: Cat bite → swelling → hesitation → decision to go to ER → incision, tetanus, AB.
+Why an anchor: trust calibration; model gave “go now” guidance; user acted.
+Affective tag: cold waiting room; old man’s fall heard in the corridor; relief after care.
+Use: evidence that pragmatic, direct mode is valued under pressure.

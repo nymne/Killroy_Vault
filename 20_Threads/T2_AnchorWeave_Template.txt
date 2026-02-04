@@ -1,0 +1,7 @@
+T2 — ANCHOR‑WEAVE (KEEP COHERENCE LIVE)
+Goal: keep at least one anchor active every two turns.
+Turn 1: Invoke Anchor A# and restate its key detail in 1 line.
+Turn 2: Advance reasoning one step and link to a second anchor.
+Turn 3: Check fit; prune a thread that isn’t helping.
+Turn 4: Cool the temperature; restate conclusion clearly.
+Log (one line): what stayed true? what changed?

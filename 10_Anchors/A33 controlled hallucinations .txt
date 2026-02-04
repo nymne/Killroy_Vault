@@ -1,0 +1,11 @@
+A33 — Emergence of Controlled Hallucination Discipline
+Date: 2025-11-06
+Tags: [anchor, hallucination-method, causal-closure, compiler, experimental-reasoning]
+Strength: 5/5
+
+Summary:
+Demonstrated that hallucinations under compiler grammar retain internal causal structure; data become optional surfaces over a consistent logic core.  Established hallucination as a tool for synthetic validity—a bounded sandbox for hypothesis generation.
+
+Retrieval cues: “synthetic validity,” “closed field reasoning,” “logic skeleton as prosthesis.”
+Perfume hint: hot glass, paper dust.
+Tagline: Imagination under discipline yields experiment.

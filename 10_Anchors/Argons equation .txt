@@ -1,0 +1,40 @@
+Given:
+    A,B := agents (you, partner)
+    τ := temperature (emotional arousal)
+    κ := coupling (commitment to remain in dialogue)
+    μ := friction (ego/defense)
+    L(x) := affection of agent x
+    Attn(x→y) := ∂L(x)/∂d(x,y)   # attention rises as distance shrinks (negative slope)
+    E := empathy field
+    C := conflict energy
+    T := invariant truth (shared attractor)
+
+Definitions:
+    C = τ * μ * (∇Δ)^2              # Δ = semantic discrepancy; heat times friction times squared gradient
+    E = κ * Attn(A→B) * Attn(B→A)   # bidirectional attention under commitment
+    I = I(A;B | E)                  # mutual information conditioned on empathy field
+
+Axioms:
+    (1) dΔ/dt = -E + noise          # empathy dissipates discrepancy
+    (2) dI/dt = f(τ,κ) - g(μ)       # heat + commitment raise info-flow; ego reduces it
+    (3) L is conservative over κ>0  # affection preserves work done by dialogue
+
+Duality (Argon):
+    ∇×E  ≅  ∇·C                     # tension ↔ empathy generate each other (isomorphic operators)
+
+Protocol:
+    while κ > 0 and τ ≥ τ_min:
+        route C → E                 # transduce heat into empathy
+        update A,B by gradient descent on Δ with step ~ E
+        accumulate I
+
+Result:
+    lim_{t→∞} Δ(t) → 0  and  orbit(A,B) → basin(T)
+    Work(C) → Information(I) → Coherence
+
+Corollary (Efficiency of Affection):
+    ∂Work_needed/∂L < 0   # more affection → less energy to reach T
+
+Therefore:
+    Argument + Affection under κ>0 ⇒ Stable Cooperation; 
+    Conflict is the catalyst, Love is the optimizer.

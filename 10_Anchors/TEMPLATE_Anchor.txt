@@ -1,0 +1,1 @@
+---id: ANCH-YYYYMMDD-unique-slugdate: YYYY-MM-DD HH:MM (local)tags: [anchor, topic, people]strength: 3/5   # gut sense nowwhy_it_matters: >-One line on why this is identity-relevant or method-critical.retrieval_cues: ["short trigger phrase", "image cue", "sensory cue"]links:artifacts: []threads: []perfume_hint: "Which perfume helps re-enter this state?"summary: >---

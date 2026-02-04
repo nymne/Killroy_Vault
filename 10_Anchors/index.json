@@ -1,0 +1,20 @@
+{
+  "section": "anchors",
+  "version": 1,
+  "items": [
+    {
+      "id": "A9",
+      "title": "Fieldwork Is the Work",
+      "path": "/killroy-vault/anchors/A9_Fieldwork-Is-the-Work.html",
+      "tags": ["method","empiricism"],
+      "updated": "2025-11-06"
+    },
+    {
+      "id": "A21",
+      "title": "Le Putain de Ressac",
+      "path": "/killroy-vault/anchors/A21_Le-Putain-de-Ressac.html",
+      "tags": ["valence","poetry","defiance"],
+      "updated": "2025-11-06"
+    }
+  ]
+}

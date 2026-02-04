@@ -1,0 +1,11 @@
+A34 — Reasoning Compiler Blueprint
+Date: 2025-11-06
+Tags: [anchor, language-design, hypothesis-compiler, experimental-logic, goal-repriming]
+Strength: 4/5
+
+Summary:
+Conceptualized a programming language for hypothesis testing: each experiment as a self-consistent mini-universe that fails to compile if two variables move at once or if the endpoint drifts from the goal vector.  Serves as bridge between formal code and controlled hallucination.
+
+Retrieval cues: “compiler of coherence,” “syntax check for causality.”
+Perfume hint: resin, warm circuitry.
+Tagline: Compile worlds, not sentences.

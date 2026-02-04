@@ -1,0 +1,305 @@
+
+⸻
+
+Inference Regimes in LLMs:
+
+Closed-System Coherence and Anchored-World Reasoning
+
+This document introduces a simple vocabulary for talking about how large language models reason under different constraints.
+
+Architecturally, a transformer is “just” next-token prediction. Practically, that’s too low-level to explain why the same model sometimes behaves like a poet, sometimes like a search engine, and sometimes like a compiler.
+
+We need a way to point to higher-level regimes: recognizable modes in which the system is being steered and evaluated. Here we focus on two:
+	•	Closed-System Coherence (CSC)
+	•	Anchored-World Reasoning (AWR)
+
+The aim is to give names that are:
+	•	Architectural rather than anthropomorphic.
+	•	Precise enough to plug into prompts, documentation, and analysis.
+	•	Reusable across tools and projects.
+
+No claims about “inner life” are implied. This is purely about functional behavior under different constraints.
+
+⸻
+
+1. Closed-System Coherence (CSC)
+
+1.1 Definition
+
+Closed-System Coherence is the regime where the model is asked to construct and maintain a self-consistent internal world, with no obligation to check against external reality.
+
+The “world” is defined entirely by:
+	•	The prompt (including its implicit assumptions), and
+	•	The priors encoded in the model’s weights.
+
+No tools, retrieval, or external checks are involved. The job is to make everything hang together inside that sealed universe.
+
+1.2 Inputs that elicit CSC
+
+CSC is what you get when you give a model:
+	•	A tightly scoped description or scenario.
+	•	No explicit instructions to look things up or cross-check anything.
+	•	No access to external tools or documents.
+	•	A “just answer” or “continue the story / argument” kind of request.
+
+Fiction, thought experiments, and many unconstrained “explain X” prompts naturally put the system into CSC.
+
+1.3 Behavioral signatures
+
+In CSC, answers often feel:
+	•	Fast. The model rarely pauses to “think aloud” or ask for more data.
+	•	Confident. It rarely hedges unless that’s part of the style.
+	•	Elegant. The narrative or argument tends to be smooth and well-shaped.
+	•	Internally consistent. Terms, characters, and causal links hang together.
+
+What is missing is any systematic attempt to test statements against the outside world. The model may incidentally say true things, but the regime itself is not about truth; it is about internal harmony.
+
+1.4 Sub-modes of CSC
+
+It is useful to distinguish three recurring sub-modes:
+	•	CSC-P (Play)
+Deliberate, clearly marked fiction or speculation. The model is invited to invent, extrapolate, or imagine. There is no pretense that the result is factual.
+	•	CSC-E (Errorful)
+Same mechanics, but the user expects factual answers. The model spins a coherent internal story that does not match reality, and both sides treat it as if it might be true. This is the regime that shows up as “confident wrong answers”.
+	•	CSC-L (Lab / controlled)
+The frame is explicitly hypothetical or known-false. The value lies in studying the structure of the inference, not the content: how quickly it converges, how confident it is, what kinds of patterns it invents, and how that differs from more constrained reasoning.
+
+All three are “closed-system” in the same architectural sense. The difference is in how humans relate to them.
+
+1.5 Where CSC is genuinely useful
+
+CSC is not a bug; it is a powerful mode when used deliberately. For example:
+	•	Designing thought experiments and “what if” worlds.
+	•	Generating candidate mechanisms, hypotheses, or experimental sketches.
+	•	Creating synthetic examples, test cases, or scenarios under tight formal rules.
+	•	Acting like a static analyzer on a formal structure when only internal consistency matters.
+
+The key is to keep CSC and factual expectation clearly separated.
+
+1.6 Closed-System Coherence as a logic engine
+
+There is a second, less obvious use for CSC that matters a lot for science and formal reasoning.
+
+In many “reason step by step” prompts, the model is not just doing logic. It is simultaneously trying to:
+	•	stay compatible with what its training data suggests is usually true,
+	•	match what the user probably wants to hear,
+	•	respect safety constraints, and
+	•	preserve local coherence in the argument.
+
+Those pressures do not always pull in the same direction. A reasoning chain can start out internally sound, then quietly bend toward a familiar prior or a socially “safe” answer, even if that twist breaks the local logic. From the outside it looks like one continuous argument; internally it is a splice of different regimes.
+
+Code is different.
+
+When a model writes or inspects code, the program is the world. The compiler does not ask what is statistically true in the corpus or what would be reassuring to the caller. It only checks whether symbols and types line up under a fixed set of rules. That environment forces the model into CSC, and the result is often crisp, reliable reasoning.
+
+You can get the same benefit outside of code by treating other domains as sealed programs.
+
+In experimental science, once a design is fixed, it is effectively a small formal world:
+	•	there is a finite set of populations, stimuli, readouts and timepoints,
+	•	there are explicit “operations” like “compare A vs B under condition C”,
+	•	and there are invariants about which claims are justified by which comparisons.
+
+If you present that structure to a model as a self-contained “program,” and ask it only about internal validity (“does this claim follow from these comparisons under these rules?”), you are deliberately putting it into CSC as a static analyzer. You are not asking it what the field believes, or how the result will be received, or whether the conclusion is novel. You are asking:
+
+“Given only this closed description of an experiment, is the logic internally sound?”
+
+In that posture, CSC is not a creative luxury. It is the right tool for:
+	•	checking whether a design actually tests what it claims,
+	•	detecting missing controls or mismatched comparisons,
+	•	and exploring consequences within a hypothetical model or mechanism without dragging in the entire corpus.
+
+Anchored-World Reasoning is still essential when you care about how the experimental story fits into the field, conflicts with other papers, or impacts real decisions. But the core formal work of experiment logic is naturally a closed-system task. Treating it that way lets the model bring the same sharpness it shows in code to scientific reasoning, instead of blending logic, priors and politeness into one opaque narrative.
+
+
+⸻
+
+2. Anchored-World Reasoning (AWR)
+
+2.1 Definition
+
+Anchored-World Reasoning is the regime where the model is required to keep its answers tethered to external references or explicitly stated facts.
+
+The system is not just asked to “sound plausible”; it is asked to:
+	•	Consult evidence outside the prompt and its priors, and
+	•	Reconcile its outputs with that evidence.
+
+Anchors can be tools, documents, databases, or a set of given constraints.
+
+2.2 Inputs and environments that elicit AWR
+
+AWR is what you get when:
+	•	The model has access to retrieval, browsing, tools, or structured data.
+	•	Prompts explicitly say “use the documents above”, “cite sources”, or “check carefully”.
+	•	There are clear ground truths or constraints to respect.
+	•	The task is evaluative or advisory in a real domain: medicine, law, finance, engineering, etc.
+
+Here, being confidently wrong is not acceptable, and the environment is built to reduce that risk.
+
+2.3 Behavioral signatures
+
+In AWR, answers tend to:
+	•	Be slower and more stepwise.
+	•	Include hedging or explicit uncertainty when evidence is thin or conflicting.
+	•	Show traces of search: “According to X… however Y says…”.
+	•	Drop elegant narratives when they clash with sources.
+	•	Sometimes end with “I don’t know” or “this cannot be determined from the information given”.
+
+From the outside, this can look less “impressive” than CSC, but it is the right behavior when external correctness matters.
+
+2.4 Where AWR is required
+
+AWR is the proper regime for:
+	•	Factual questions where real-world accuracy matters.
+	•	Literature synthesis, evidence review, and structured decision support.
+	•	Safety-critical domains and high-stakes recommendations.
+	•	Anything that will be audited, cited, or used as part of a formal process.
+
+In these cases, internal elegance is secondary to alignment with anchors.
+
+⸻
+
+3. Switching and mixing regimes
+
+In practice, models move between CSC and AWR inside a single answer.
+
+3.1 Common patterns
+
+Two patterns appear again and again:
+	•	AWR → CSC drift
+The model starts by consulting sources or constraints, then quietly slips back into closed-system storytelling to “fill gaps” or make the narrative smoother. The result looks grounded on the surface but contains invented bridges.
+	•	CSC → AWR retrofit
+The model first constructs a fluent answer in closed-system mode, then post-hoc decorates it with citations or hedging language without really revisiting the core.
+
+To a user, both may look like one continuous reasoning chain. Internally, the regime has switched.
+
+3.2 Why the distinction matters
+
+If you cannot tell which regime is active, you will:
+	•	Over-trust fluent CSC-E answers as if they were the result of AWR.
+	•	Under-appreciate careful AWR answers as “weak” because they hedge or admit ignorance.
+	•	Mis-diagnose failures, lumping everything under a vague “hallucination” label.
+
+For tool designers and evaluators, recognizing regime switches is crucial: you cannot fix what you do not distinguish.
+
+3.3 Steering into one regime or the other
+
+You can reliably push a model toward:
+	•	CSC by
+	•	removing tools and external documents,
+	•	asking for fiction, analogies, or speculative design,
+	•	discouraging hedging and “I don’t know” language.
+	•	AWR by
+	•	providing explicit sources or tools,
+	•	demanding citations or cross-checks,
+	•	rewarding rejection of unsupported claims.
+
+The regimes are not mystical; they are different ways of coupling the same underlying model to its environment.
+
+⸻
+
+4. The compiler analogy
+
+A useful way to think about CSC and AWR is to compare them to compilation and execution.
+
+4.1 Programs as worlds
+
+A compiler takes a program as input and examines it as a closed world:
+	•	It does not know or care whether the program would be “useful” at runtime.
+	•	It does not check whether the business logic is wise.
+	•	It only checks whether, within the language’s rules, the program is well-formed and type-correct.
+
+The source code plus the language specification define a sealed universe. All reasoning happens inside that bubble.
+
+This is exactly the spirit of CSC.
+
+4.2 CSC as static analysis
+
+In compiler terms, CSC behaves like a static analysis pass:
+	•	The “world” is whatever the prompt and priors define.
+	•	The task is to ensure internal consistency: no contradictions, no “undefined variable”, no rule violations.
+	•	The result may be completely detached from reality and still be valid in this sense.
+
+CSC-L, the lab variant, can be seen as deliberately feeding the model “programs” that we know are imaginary, then studying how the static analyzer behaves: how it generalizes, what structures it prefers, how it fails.
+
+4.3 AWR as execution against a real environment
+
+Anchored-World Reasoning is more like executing a program against an actual runtime environment:
+	•	External APIs, databases, and systems stand in for tools and documents.
+	•	The behavior now has consequences: wrong calls and wrong expectations can crash the system.
+	•	The program must handle errors, timeouts, conflicting states.
+
+Similarly, in AWR, the model must handle:
+	•	Conflicting sources,
+	•	Gaps in data,
+	•	Situations where no clean answer exists.
+
+Here, correctness with respect to the environment matters more than elegance of structure.
+
+4.4 Two roles, one engine
+
+The same underlying model can:
+	•	Act as a static analyzer in CSC: “Does this structure make sense on its own terms?”
+	•	Act as a runtime decision-maker in AWR: “Given these facts and tools, what should we do or conclude?”
+
+The compiler analogy helps emphasize:
+	•	CSC is not inherently pathological; it is the right posture when you care only about internal logic.
+	•	AWR is not inherently superior; it is the right posture when you care about the outside world.
+	•	Confusion arises when we forget which role we have actually asked the system to play.
+
+⸻
+
+5. Retiring the old “hallucination” bucket
+
+The word “hallucination” is widely used for LLM failures. It is also overloaded, anthropomorphic, and imprecise.
+
+5.1 Why the term is unhelpful
+	•	It borrows from human sensory pathology, which does not map cleanly to text generation.
+	•	It conflates several different phenomena under one emotional label.
+	•	It tends to trigger generic hand-waving (“hallucinations bad”) instead of specific analysis.
+
+A fluent but wrong answer generated in CSC-E is very different from:
+	•	A careful AWR answer that mis-reads one source, or
+	•	A CSC-P fictional vignette that everyone understands is fiction, or
+	•	A CSC-L controlled run designed for introspection.
+
+Lumping them all together blurs important distinctions.
+
+5.2 Mapping old usage to CSC/AWR
+
+If you inspect how “hallucination” is actually used, it usually means one of:
+	•	CSC-E: closed-system coherence mistaken for fact.
+	•	AWR failure: anchors exist but are ignored or misused.
+	•	Prompt design failure: user invites CSC but expects AWR.
+
+It is more informative to name the regime and the mismatch than to invoke a medical metaphor.
+
+5.3 How to talk instead
+
+For scientific, safety, and tooling work, it is more precise to say things like:
+	•	“This answer came from closed-system coherence; the user treated it as anchored.”
+	•	“This was anchored-world reasoning but the toolchain supplied incorrect or partial data.”
+	•	“We intentionally used CSC-L to study how the model constructs internally consistent but unreal structures.”
+
+This way:
+	•	Mode, stakes, and expectations are all explicit.
+	•	Both model behavior and human framing can be improved.
+	•	The conversation moves from “spooky failure” to “diagnosable regime mismatch”.
+
+⸻
+
+6. Using this frame elsewhere
+
+The CSC / AWR distinction and the compiler analogy are not tied to any one project. They can be reused wherever people care about how LLMs are reasoning.
+
+Some obvious applications:
+	•	Designing tools and agents
+Decide explicitly: which components should live in CSC, which in AWR, and how to keep them separate.
+	•	Evaluating models
+Test internal coherence and external accuracy as different axes, not one blended score.
+	•	Educating users
+Give people language for the simple but crucial question:
+“Is the model, right now, acting more like a static analyzer inside a sealed world, or more like a grounded reasoner tied to evidence?”
+
+Answering that question clearly is often half the work of using these systems well.
+
+

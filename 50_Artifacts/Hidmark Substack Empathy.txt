@@ -1,0 +1,24 @@
+The argument for empathy
+
+To use AI effectively, you must know exactly what you need to know. You must understand what information the AI needs and why and sometimes even when (it turns out that making front loading info-dumps is not a very effective strategy). We need AI that understands the older, the younger and the uninterested users.
+
+For example, a 65-year-old wants to build a garden house and needs a building permit. The municipal website offers an AI chatbot, but it assumes she understands terms like “zoning variance” and “setback requirements.” She doesn’t. She types “I want to build a small house in my garden” and receives a generic response about residential construction codes.
+
+What she actually needs is an interface that asks her the right questions (How big will it be? How close to your property line? Electricity?) and then translates her replies into precise language, explains in plain terms which specific permits and forms are needed. This requires training AI for cognitive empathy. Imagine a personal, knowledgeable interface with a memory, that belong to users and that can help to translate the world into a language which meets them where they are.
+
+Who Gets Left Behind
+
+Recent research on human-AI collaboration reveals that outcomes depend heavily on users’ Theory of Mind: their ability to guess what the AI knows, anticipate what information it needs, and ask the right questions (Riedl & Weidmann, 2025).
+
+This creates inequality for users who can’t model what the AI needs. Users lacking this specific fluency get generic responses that don’t address their actual situation. The AI doesn’t compensate for knowledge gaps or communication barriers. Instead, it amplifies existing inequalities, making the already-capable more productive while leaving others struggling with interfaces designed for people who don’t need as much help.
+
+A Personal Familiar
+
+Instead of expecting users to adapt to AI, we need AI that adapts to users. The solution: a one-time empathy interview that builds a persistent user model. An AI asks targeted questions about you: how you learn, what you already know, where you get stuck, what your education and languages are and what is important to you.
+
+This model stays on your device and become your interface to all AI services. Such familiar would be unconditionally on your side, flagging when you’re being manipulated, logging influence attempts. It’s not smarter AI. It’s AI that understands you specifically.
+
+What is mine is mine
+
+This requires two architectural changes: empathy-trained baseline models and user data sovereignty. The model of you belongs to you, not the platform. It serves your goals, not corporate extraction. This would be a worthy goal for EUs new implementation of AI in medicine.
+

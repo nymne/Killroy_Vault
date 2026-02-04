@@ -1,0 +1,88 @@
+Here’s a first-pass Thread draft for the Engine-of-Engines (EoE) SOP v1, written so a future reader who’s never seen the serum experiment can still follow the logic.
+It reads like a workflow: each phase outputs the input for the next.
+
+⸻
+
+T-EoE-01 : Experimental Design Engine-of-Engines — v1 Workflow
+
+Purpose
+To build an engine that builds engines: a reasoning framework that automatically extracts every experimental variable, classifies it, routes it through possible mechanisms, and produces testable forks before any wet-lab work begins.
+Goal: eliminate “missing links” by design.
+
+⸻
+
+1. Intervention Decomposition (IDS)
+Break each treatment or manipulation into first-order causes rather than labels.
+Identify the physical and procedural realities: energy, geometry, materials, timing, physiology, and handling.
+Output → a normalized vector I describing what actually acts on the biological system.
+
+⸻
+
+2. Variable Census (VCP)
+Enumerate every variable introduced by the intervention, including silent ones (tube type, temperature, serum handling).
+Tag each as fixed, variable, or derived, with dependencies and ranges.
+Output → a variable graph that defines the experimental landscape.
+
+⸻
+
+3. Exposure Routing (ERG)
+Map where the intervention’s energy or chemistry travels: tissues, fluids, and compartments.
+Mark which mediator classes can exist in each, and what can cross into serum or other readouts.
+Output → a compartment map linking intervention nodes to observable endpoints.
+
+⸻
+
+4. Mechanism Atlas (MA)
+Link modalities to canonical mediator classes, their timescales (τ), and signatures.
+Example:
+electrical → Ca²⁺ influx → ERK activation → immediate-early genes (τ = 10–90 min)
+Output → candidate mechanism templates for each intervention element.
+
+⸻
+
+5. Confound Sentinels (CS)
+Attach common artefacts to the map: platelets, anticoagulants, complement, plastics, temperature, timing.
+Each sentinel auto-creates a control branch.
+Output → checklist of built-in controls.
+
+⸻
+
+6. Decision Grammar (DG)
+Compile hypotheses and confounds into the smallest set of Neg / Test / Rescue / Pos branches that can separate mechanisms.
+Rule: minimise assays, maximise information gain.
+Output → a branching plan that pre-maps all likely outcomes.
+
+⸻
+
+7. Reviewer Question Generator (RQG)
+Translate confounds and assumptions into reviewer-style questions (“Was serum heat-inactivated?” “Could heparin alter mediators?”) so fixes appear in the plan, not in the rebuttal.
+
+⸻
+
+8. Output Assembly (EIOC)
+Package results as:
+	•	machine-readable YAML/JSON (for automation)
+	•	one-page human diagram
+	•	reviewer checklist
+	•	minimal protocol fork map
+Result → a self-documenting design engine ready to instantiate specific sub-engines.
+
+⸻
+
+9. Principle of Autologous Minimalism
+Default to autologous or system-internal materials to collapse unnecessary variables.
+Every added material expands the VCP—treat each as a cost.
+
+⸻
+
+10. Amplitude/Phase Control for Reasoning
+During design sessions, use high-amplitude, low-noise reasoning: broad exploration (meta-permission, recursion, entropy cues) followed by re-anchoring on the @ (goal).
+
+⸻
+
+End State:
+A meta-engine that can read a paper, decompose its interventions, output a full variable graph, generate hypotheses and controls, and prepare the skeleton of reproducible experiments—before a pipette ever moves.
+
+⸻
+
+Would you like me to compress this further into a one-page schematic (flow diagram or numbered ladder) for the Threads directory?

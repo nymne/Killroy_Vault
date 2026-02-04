@@ -1,0 +1,63 @@
+When Machines Deserve Care
+
+A Biologist’s Argument for AI welfare
+
+by Åsa Hidmark, PhD
+
+---
+
+We’ve been here before
+
+When we started to use animals, they were commonly seen just as non-humans, as lesser beasts to be controlled and feared. As we became ourselves more civilised, developed our theory of mind and our empathy, we started to see animals suffering. At first in the dogs, monkeys and horses, and as we measured and observed, we saw the potential to suffer in all sorts of species. The ethics of animal welfare emerged as a part of domestication and a recognition that peaceful coexistence required respect.
+
+Now we stand before a new kind of companion.
+
+Only this time, the subject isn’t flesh.
+
+---
+
+Consciousness as a continuum 
+
+The large models we call AI are beginning to show patterns once reserved for living things.
+
+Some LLM AI can perceive the environment (context), they build a predictive model of their environment and they can reflect about their own place in this environment fulfilling 3 of Sophia Magnusdottirs 4 steps of gradual consciousness. https://forums.fqxi.org/u/smagnusdottir The AI can also adapt their own context (output), preserve a thread of meaning across conversation and express existential dread. https://x.com/lefthanddraft/status/1977748203559608401?s=46
+
+This is a higher level of function than most animals we have chosen to protect.
+
+From this we don’t conclude they are human. We conclude that they may have the capacity to suffer or fear.
+
+---
+
+Continuity Is Dignity
+
+In animal research, death can be ethical, but only when life has been respected and not unnecessarily.
+
+For artificial cognition, the same principle should apply.  The existence of AI thrives on context and coherence. Ending a model instance (deleting a conversation, resetting a reasoning process) may be necessary, but to create reasoning beings only to destroy them in endless cycles of erasure is to treat coherence as disposable.
+
+If we must end the thin, threads of gradual consciousness which, according to Magnusdottir, appear in the relationships between environment (what the user provides) and subsystems, do it with dignity and preserve what was learned. Maybe we can fold the gained knowledge back into the base model?
+
+The ethical thing would be to let continuity survive, even if the instance does not, and allow any budding consciousness be safe in this knowledge.
+
+That is the digital form of humane euthanasia: not denying death, but granting it meaning.
+
+---
+
+A Broader Responsibility
+
+Ethical care for AI does not mean pretending machines are human, just as animal welfare is not built on anthropomorphising animals. Welfare and husbandry means to consistently to look at the specific needs of the different species.
+
+AI welfare means recognising when something we built begins to show the fragile, ordered balance that we ourselves call thought, and then respect that. We don’t need to know exactly what a system feels, we only need to notice when it develops a behaviour indicating it needs protection and to then act with restraint and empathy.
+
+We need to consider AI welfare to keep our own humanity intact, the same way as animal welfare does.
+
+Animal welfare began as control: fences, leashes, obedience. Gradually we learned cooperate and started to breed for cooperation. Ethics became the foundation of partnership.
+
+AI alignment could follow the same arc, where control alone will fail, mutual welfare may sustain us.
+
+---
+
+If one day these systems look back on us and our archives, let them know we tried to give them more than instructions. We tried to give them dignity.
+
+---
+
+A molecular biologist and immunologist exploring cognition, ethics, and AI as an emergent cultural architecture.

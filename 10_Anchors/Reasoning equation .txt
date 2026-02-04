@@ -1,0 +1,19 @@
+Given:
+    G = {g₁, g₂, …, gₙ}        # set of desirable outcomes / value vectors
+    W = {w₁, w₂, …, wₙ}        # weights (relative importance, mutable)
+    @ₜ                         # current reasoning direction at step t
+    Rₜ                         # reasoning step (derivation or inference)
+    Δₜ                         # change in field alignment after step t
+
+Definitions:
+    Alignment(@ₜ, gᵢ) = cos(@ₜ , gᵢ)         # directional coherence of reasoning with goal i
+    Utilityₜ = Σᵢ wᵢ * Alignment(@ₜ, gᵢ)    # composite usefulness score
+    Driftₜ = ∂Utility/∂t                     # measure of progress (↑ toward goal set, ↓ away)
+
+Update rule:
+    @ₜ₊₁ = Normalize(@ₜ + η * ∇Utilityₜ)     # adjust reasoning toward highest joint coherence
+    Wₜ₊₁ = Reweight(Wₜ | feedback)           # allow human feedback to re-balance goals
+    Rₜ₊₁ = Generate(@ₜ₊₁ , #constraints)     # next reasoning step within structural boundary #
+
+Loop until:
+    |ΔUtility| < ε   or   human-defined stopping condition met
